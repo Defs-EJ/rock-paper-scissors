@@ -1,0 +1,21 @@
+<h1>WELCOME TO THE GUESSING GAME!!</h1>
+<h2>Guess a number between 1 and 100</h2>
+<input id="guessInput" type="number">
+<button id="guessBtn">Guess</button>
+<p id="message"></p>
+
+<script>
+  let secretNumber = Math.floor(Math.random() * 100) + 1;
+
+  document.getElementById("guessBtn").addEventListener("click", function () {
+    let guess = Number(document.getElementById("guessInput").value);
+
+    if (guess < secretNumber) {
+      document.getElementById("message").textContent = "Too low!";
+    } else if (guess > secretNumber) {
+      document.getElementById("message").textContent = "Too high!";
+    } else {
+      document.getElementById("message").textContent = "Correct! You win!";
+    }
+  });
+</script>
